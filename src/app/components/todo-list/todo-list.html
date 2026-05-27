@@ -1,0 +1,40 @@
+<ul class="space-y-3">
+  @for (todo of todos; track todo.id) {
+    <li class="flex items-center justify-between p-3 bg-slate-950/40 rounded-xl border border-slate-800/60 hover:border-slate-800 hover:bg-slate-950/80 transition-all duration-200"
+        [class.opacity-40]="todo.completed">
+      
+      <div class="flex items-center gap-3">
+        <input 
+          type="checkbox" 
+          [checked]="todo.completed"
+          (change)="cambiarEstado(todo.id)"
+          class="w-4 h-4 text-violet-600 bg-slate-900 rounded border-slate-700 focus:ring-violet-500 focus:ring-offset-slate-900 cursor-pointer" 
+        />
+        
+        <div class="flex flex-col">
+          <span class="text-sm font-medium transition-all duration-200"
+                [class.text-slate-500]="todo.completed"
+                [class.line-through]="todo.completed"
+                [class.text-slate-200]="!todo.completed">
+            {{ todo.title }}
+          </span>
+          <span class="text-[10px] text-slate-500 mt-0.5 font-mono">
+            {{ todo.createdAt }}
+          </span>
+        </div>
+      </div>
+
+      <button 
+        (click)="borrarTarea(todo.id)"
+        class="text-rose-500/80 hover:text-rose-400 text-sm transition-colors font-semibold px-2 py-1 rounded-md hover:bg-rose-950/20"
+      >
+        Eliminar
+      </button>
+
+    </li>
+  } @empty {
+    <div class="text-center py-8 text-slate-600 text-sm font-medium tracking-wide">
+      // No hay procesos pendientes en la cola. 🚀
+    </div>
+  }
+</ul>
